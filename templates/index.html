@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#0f172a;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:400px;
+            background:#1e293b;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 0px 20px cyan;
+        }
+
+        h1{
+            color:cyan;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            outline:none;
+        }
+
+        #strength{
+            margin-top:20px;
+            font-size:22px;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        .weak{
+            color:red;
+        }
+
+        .medium{
+            color:orange;
+        }
+
+        .strong{
+            color:lime;
+        }
+
+        ul{
+            margin-top:20px;
+            padding-left:20px;
+            color:white;
+        }
+
+        li{
+            margin-top:8px;
+        }
+
+        .bar{
+            width:100%;
+            height:10px;
+            background:#334155;
+            border-radius:10px;
+            margin-top:15px;
+            overflow:hidden;
+        }
+
+        .progress{
+            height:100%;
+            width:0%;
+            transition:0.4s;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Password Checker</h1>
+
+        <input 
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            onkeyup="checkPassword()"
+        >
+
+        <div class="bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div id="strength"></div>
+
+        <ul id="suggestions"></ul>
+
+    </div>
+
+    <script>
+
+        function checkPassword(){
+
+            let password = document.getElementById("password").value;
+
+            let score = 0;
+
+            let suggestions = [];
+
+            // Length
+            if(password.length >= 8){
+                score++;
+            }else{
+                suggestions.push("Use at least 8 characters");
+            }
+
+            // Uppercase
+            if(/[A-Z]/.test(password)){
+                score++;
+            }else{
+                suggestions.push("Add uppercase letters");
+            }
+
+            // Lowercase
+            if(/[a-z]/.test(password)){
+                score++;
+            }else{
+                suggestions.push("Add lowercase letters");
+            }
+
+            // Numbers
+            if(/[0-9]/.test(password)){
+                score++;
+            }else{
+                suggestions.push("Include numbers");
+            }
+
+            // Special Character
+            if(/[!@#$%^&*]/.test(password)){
+                score++;
+            }else{
+                suggestions.push("Use special characters");
+            }
+
+            let strength = document.getElementById("strength");
+
+            let progress = document.getElementById("progress");
+
+            // Weak
+            if(score <= 2){
+
+                strength.innerHTML = "Weak Password";
+                strength.className = "weak";
+
+                progress.style.width = "33%";
+                progress.style.background = "red";
+            }
+
+            // Medium
+            else if(score <= 4){
+
+                strength.innerHTML = "Medium Password";
+                strength.className = "medium";
+
+                progress.style.width = "66%";
+                progress.style.background = "orange";
+            }
+
+            // Strong
+            else{
+
+                strength.innerHTML = "Strong Password";
+                strength.className = "strong";
+
+                progress.style.width = "100%";
+                progress.style.background = "lime";
+            }
+
+            // Suggestions
+            let list = document.getElementById("suggestions");
+
+            list.innerHTML = "";
+
+            suggestions.forEach(function(item){
+
+                let li = document.createElement("li");
+
+                li.textContent = item;
+
+                list.appendChild(li);
+
+            });
+
+            if(suggestions.length === 0){
+
+                let li = document.createElement("li");
+
+                li.textContent = "Excellent Password";
+
+                list.appendChild(li);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
